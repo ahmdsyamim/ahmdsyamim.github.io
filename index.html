@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#127a45">
+<title>Syamim | GoStep</title>
+<meta name="description" content="Syamim's Mobile Programming e-Portfolio: Labs 1 to 5 and the GoStep SDG 3 projects built with Jetpack Compose.">
+<meta property="og:title" content="Syamim | GoStep">
+<meta property="og:description" content="Mobile Programming e-Portfolio: Labs 1 to 5 and the GoStep SDG 3 projects.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231f9d55'/%3E%3Cstop offset='1' stop-color='%230ea5a4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='white' font-family='Georgia,serif' font-weight='700'%3EG%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f3f8f4;
+    --surface: #ffffff;
+    --surface-2: #ebf4ee;
+    --text: #0e1f15;
+    --muted: #526659;
+    --line: rgba(14, 31, 21, .10);
+    --brand: #1a8f4c;
+    --brand-2: #0e9f9c;
+    --accent: #f59e0b;
+    --nav-bg: rgba(255, 255, 255, .78);
+    --shadow: 0 12px 34px rgba(16, 52, 30, .09);
+    --shadow-hover: 0 18px 44px rgba(16, 52, 30, .16);
+    --radius: 22px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #09110c; --surface: #111c15; --surface-2: #17261d; --text: #e8f3ec; --muted: #9ab3a3;
+      --line: rgba(232, 243, 236, .10); --brand: #3ddc84; --brand-2: #2dd4bf; --accent: #fbbf24;
+      --nav-bg: rgba(14, 24, 18, .78); --shadow: 0 12px 34px rgba(0, 0, 0, .45); --shadow-hover: 0 18px 44px rgba(0, 0, 0, .6);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #09110c; --surface: #111c15; --surface-2: #17261d; --text: #e8f3ec; --muted: #9ab3a3;
+    --line: rgba(232, 243, 236, .10); --brand: #3ddc84; --brand-2: #2dd4bf; --accent: #fbbf24;
+    --nav-bg: rgba(14, 24, 18, .78); --shadow: 0 12px 34px rgba(0, 0, 0, .45); --shadow-hover: 0 18px 44px rgba(0, 0, 0, .6);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text); line-height: 1.65;
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { font-family: ui-serif, Georgia, "Times New Roman", serif; line-height: 1.15; margin: 0; }
+  a { color: var(--brand); }
+  img { max-width: 100%; }
+  :focus-visible { outline: 3px solid var(--brand-2); outline-offset: 3px; border-radius: 8px; }
+
+  .progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 100; background: linear-gradient(90deg, var(--brand), var(--brand-2), var(--accent)); }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    position: relative; overflow: hidden; color: #fff; text-align: center; padding: 92px 20px 110px;
+    background: linear-gradient(135deg, #0a3a22 0%, #11743f 48%, #0c8a88 100%);
+  }
+  .blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .5; animation: float 16s ease-in-out infinite; }
+  .b1 { width: 380px; height: 380px; background: #3ddc84; top: -120px; left: -80px; }
+  .b2 { width: 320px; height: 320px; background: #2dd4bf; right: -90px; top: 40px; animation-delay: -5s; }
+  .b3 { width: 260px; height: 260px; background: #fbbf24; bottom: -140px; left: 40%; opacity: .28; animation-delay: -9s; }
+  @keyframes float { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(24px, 30px) scale(1.08); } }
+  .hero-inner { position: relative; max-width: 880px; margin: 0 auto; }
+  .hero-eyebrow { display: inline-block; margin: 0 0 18px; padding: 6px 16px; border-radius: 999px; font-size: .82rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25); }
+  .hero h1 { font-size: clamp(2.2rem, 6.2vw, 4rem); letter-spacing: -.01em; background: linear-gradient(90deg, #fff 30%, #b6f7d1); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero-sub { margin: 14px 0 6px; font-weight: 600; opacity: .95; }
+  .hero-intro { margin: 12px auto 0; max-width: 700px; opacity: .92; }
+  .hero-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 22px; }
+  .badge { padding: 7px 16px; border-radius: 999px; font-weight: 700; font-size: .9rem; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.28); }
+  .badge.mono { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-weight: 600; font-size: .8rem; }
+  .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px; font-weight: 700; text-decoration: none; background: var(--brand); color: #fff; border: 2px solid transparent; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,.22); }
+  .hero .btn { background: #fff; color: #0a4a2a; }
+  .hero .btn.ghost, .btn.ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.55); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 44px; }
+  .stat { padding: 16px 8px; border-radius: 18px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); backdrop-filter: blur(8px); }
+  .stat b { display: block; font-family: ui-serif, Georgia, serif; font-size: 2rem; line-height: 1; }
+  .stat span { font-size: .82rem; opacity: .9; }
+  .hero-wave { position: absolute; left: 0; bottom: -1px; width: 100%; height: 70px; }
+  .hero-wave path { fill: var(--bg); }
+
+  /* ---------- NAV ---------- */
+  nav { position: sticky; top: 0; z-index: 50; background: var(--nav-bg); -webkit-backdrop-filter: saturate(1.5) blur(14px); backdrop-filter: saturate(1.5) blur(14px); border-bottom: 1px solid var(--line); }
+  .nav-inner { max-width: 1120px; margin: 0 auto; padding: 9px 16px; display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .nav-brand { margin-right: auto; font-family: ui-serif, Georgia, serif; font-weight: 700; font-size: 1.05rem; white-space: nowrap; padding-right: 12px; }
+  .nav-brand span { color: var(--brand); }
+  .nav-inner a.link { text-decoration: none; padding: 8px 14px; border-radius: 999px; color: var(--text); font-weight: 600; font-size: .92rem; white-space: nowrap; transition: background .2s, color .2s; }
+  .nav-inner a.link:hover { background: var(--surface-2); color: var(--brand); }
+  .nav-inner a.link.active { background: var(--brand); color: #fff; }
+  .icon-btn { flex: none; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--text); cursor: pointer; font-size: 1rem; }
+  .icon-btn:hover { background: var(--surface-2); }
+
+  /* ---------- LAYOUT ---------- */
+  main { max-width: 1120px; margin: 0 auto; padding: 0 16px 60px; }
+  section { padding-top: 76px; }
+  .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font-size: .8rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--brand); }
+  .eyebrow::after { content: ""; height: 2px; width: 46px; border-radius: 2px; background: linear-gradient(90deg, var(--brand), transparent); }
+  h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); }
+  .section-sub { margin: 8px 0 26px; color: var(--muted); max-width: 680px; }
+  .grid { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); }
+  .grid.two { grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); }
+  @media (max-width: 520px) { .grid, .grid.two { grid-template-columns: 1fr; } .stats { grid-template-columns: repeat(2, 1fr); } }
+
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; transition: transform .25s ease, box-shadow .25s ease; }
+  .card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+  .card.featured { border: 2px solid transparent; background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(135deg, var(--brand), var(--brand-2), var(--accent)) border-box; }
+  .card-body { padding: 20px 20px 22px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  .card h3 { font-size: 1.28rem; }
+  .card p { margin: 0; }
+  .tag { align-self: flex-start; padding: 4px 12px; border-radius: 999px; font-size: .74rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: #fff; background: linear-gradient(90deg, var(--brand), var(--brand-2)); }
+  .muted { color: var(--muted); }
+
+  .video { position: relative; aspect-ratio: 16 / 9; background: #000; }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video-missing { aspect-ratio: 16 / 9; display: grid; place-items: center; padding: 16px; text-align: center; background: var(--surface-2); color: var(--muted); font-size: .9rem; }
+
+  .shots { display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 8px; scroll-snap-type: x proximity; }
+  .shots figure { margin: 0; flex: none; scroll-snap-align: start; }
+  .shots img { display: block; height: 170px; width: auto; border-radius: 14px; border: 1px solid var(--line); background: var(--surface-2); cursor: zoom-in; transition: transform .2s ease; }
+  .shots img:hover { transform: scale(1.03); }
+  .shots figcaption { margin-top: 4px; font-size: .74rem; color: var(--muted); text-align: center; }
+
+  blockquote.note { margin: 0; padding: 12px 16px; border-radius: 14px; background: var(--surface-2); border-left: 4px solid var(--brand); color: var(--muted); font-size: .95rem; }
+  blockquote.note strong { color: var(--text); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+  .chips li { padding: 6px 14px; border-radius: 999px; font-size: .84rem; font-weight: 600; color: var(--brand); background: var(--surface-2); border: 1px solid var(--line); transition: transform .2s, background .2s, color .2s; }
+  .chips li:hover { transform: translateY(-2px); background: var(--brand); color: #fff; }
+
+  .pillars { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .pillar { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); }
+  .pillar .ic { font-size: 1.5rem; }
+  .pillar b { display: block; font-size: .92rem; }
+  .pillar span { font-size: .78rem; color: var(--muted); }
+
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); }
+  .panel h3 { margin-bottom: 10px; font-size: 1.15rem; }
+  .panel ul { margin: 0; padding-left: 1.1rem; }
+  .panel li { margin: 6px 0; }
+  .profile { display: grid; gap: 14px 28px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin: 0 0 18px; }
+  .profile dt { font-size: .74rem; font-weight: 800; text-transform: uppercase; letter-spacing: .09em; color: var(--muted); }
+  .profile dd { margin: 2px 0 0; font-weight: 700; word-break: break-word; }
+
+  .quote { position: relative; margin: 0; padding: 34px 30px 30px 34px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); font-size: 1.08rem; }
+  .quote::before { content: "\201C"; position: absolute; top: -6px; left: 14px; font-family: ui-serif, Georgia, serif; font-size: 5rem; line-height: 1; color: var(--brand); opacity: .35; }
+  .journey { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 22px 0 0; counter-reset: step; }
+  .journey li { counter-increment: step; display: flex; align-items: center; gap: 8px; padding: 8px 14px 8px 8px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-weight: 600; font-size: .88rem; }
+  .journey li::before { content: counter(step); display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; color: #fff; font-size: .78rem; background: linear-gradient(135deg, var(--brand), var(--brand-2)); }
+
+  .skill-group h3 { font-size: 1.05rem; margin-bottom: 12px; }
+
+  footer { margin-top: 20px; padding: 36px 16px; text-align: center; background: var(--surface); border-top: 1px solid var(--line); color: var(--muted); }
+  footer strong { color: var(--text); }
+  footer .mono { font-family: ui-monospace, Consolas, monospace; font-size: .8rem; }
+
+  .to-top { position: fixed; right: 18px; bottom: 18px; z-index: 60; width: 46px; height: 46px; border-radius: 50%; border: 0; cursor: pointer; font-size: 1.2rem; color: #fff; background: linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow: var(--shadow-hover); opacity: 0; pointer-events: none; transform: translateY(10px); transition: opacity .25s, transform .25s; }
+  .to-top.show { opacity: 1; pointer-events: auto; transform: none; }
+
+  .lightbox { position: fixed; inset: 0; z-index: 200; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(0, 0, 0, .88); cursor: zoom-out; }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 100%; max-height: 92vh; border-radius: 14px; }
+
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  noscript { display: block; padding: 20px; text-align: center; background: #fff3cd; color: #664d03; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+<noscript>This e-Portfolio needs JavaScript enabled to display its content.</noscript>
+
+<header class="hero" id="home">
+  <span class="blob b1" aria-hidden="true"></span>
+  <span class="blob b2" aria-hidden="true"></span>
+  <span class="blob b3" aria-hidden="true"></span>
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Mobile Programming e-Portfolio</p>
+    <h1 id="hero-name"></h1>
+    <p class="hero-sub" id="hero-sub"></p>
+    <p class="hero-intro" id="hero-intro"></p>
+    <div class="hero-badges">
+      <span class="badge" id="hero-sdg"></span>
+      <span class="badge mono" id="hero-title"></span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn" href="#labs">Explore my labs</a>
+      <a class="btn ghost" href="#projects">See the GoStep projects</a>
+    </div>
+    <div class="stats" id="stats-row"></div>
+  </div>
+  <svg class="hero-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0,42 C240,92 480,2 720,32 C960,62 1200,92 1440,42 L1440,80 L0,80 Z"/></svg>
+</header>
+
+<nav aria-label="Main navigation">
+  <div class="nav-inner">
+    <span class="nav-brand" id="nav-brand"></span>
+    <a class="link" href="#home">Home</a>
+    <a class="link" href="#labs">Labs</a>
+    <a class="link" href="#projects">Projects</a>
+    <a class="link" href="#reflection">Reflection</a>
+    <a class="link" href="#skills">Skills</a>
+    <a class="link" href="#resources">Resources</a>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch between light and dark mode">&#9790;</button>
+  </div>
+</nav>
+
+<main>
+  <section id="profile" aria-labelledby="profile-title">
+    <p class="eyebrow">About me</p>
+    <h2 id="profile-title">Student Profile</h2>
+    <p class="section-sub">Who I am, what I want to learn, and the Sustainable Development Goal behind my work.</p>
+    <div class="panel reveal">
+      <dl class="profile" id="profile-list"></dl>
+      <p id="goals"></p>
+      <p><strong>SDG focus:</strong> <span id="sdg-statement"></span></p>
+    </div>
+  </section>
+
+  <section id="labs" aria-labelledby="labs-title">
+    <p class="eyebrow">Step by step</p>
+    <h2 id="labs-title">Labs</h2>
+    <p class="section-sub">Five labs that took GoStep from a static layout to an app with a real database.</p>
+    <div class="grid" id="labs-grid"></div>
+  </section>
+
+  <section id="projects" aria-labelledby="projects-title">
+    <p class="eyebrow">Putting it together</p>
+    <h2 id="projects-title">Projects</h2>
+    <p class="section-sub">Two complete SDG 3 mobile applications, each building on the labs before it.</p>
+    <div class="grid two" id="projects-grid"></div>
+  </section>
+
+  <section id="reflection" aria-labelledby="reflection-title">
+    <p class="eyebrow">Looking back</p>
+    <h2 id="reflection-title">Reflection &amp; Learning Journey</h2>
+    <p class="section-sub">How I grew from Lab 1 to Project 2, what was hard, and what GoStep means for SDG 3.</p>
+    <blockquote class="quote reveal" id="reflection-body"></blockquote>
+    <ol class="journey" id="journey" aria-label="Learning journey"></ol>
+  </section>
+
+  <section id="skills" aria-labelledby="skills-title">
+    <p class="eyebrow">Toolbox</p>
+    <h2 id="skills-title">Skills &amp; Tech Stack</h2>
+    <p class="section-sub">Technologies I can use confidently.</p>
+    <div class="grid" id="skills-groups"></div>
+  </section>
+
+  <section id="resources" aria-labelledby="resources-title">
+    <p class="eyebrow">Credits</p>
+    <h2 id="resources-title">Resources &amp; References</h2>
+    <p class="section-sub">APIs, libraries, code folders and acknowledgements.</p>
+    <div class="grid">
+      <div class="panel reveal"><h3>APIs &amp; Libraries</h3><ul id="resources-list"></ul></div>
+      <div class="panel reveal"><h3>Lab &amp; Project Folders / GitHub</h3><ul id="repos-list"></ul><p class="muted" id="labs-note"></p></div>
+      <div class="panel reveal"><h3>AI Assistance</h3><p id="ai-note"></p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><strong id="footer-name"></strong></p>
+  <p id="footer-line"></p>
+  <p class="mono" id="footer-title"></p>
+</footer>
+
+<button class="to-top" id="to-top" type="button" aria-label="Back to top">&uarr;</button>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+  <img id="lightbox-img" alt="">
+</div>
+
+<script>
+/* ============================================================
+   EDIT ONLY THIS BLOCK.
+   - Paste normal YouTube links (watch?v=..., youtu.be/..., or embed/...). They are converted automatically.
+   - Put screenshots in an "images" folder in the same repo and list their paths below.
+   - Project 2 currently links to a Google Drive folder. If you also create a GitHub repository, replace those links (github: and repos list).
+   ============================================================ */
+const PORTFOLIO = {
+  title: "A209930_Syamim_DrNorizal_Project2",
+  name: "Ahmad Syamim bin Hamdan",
+  matric: "A209930",
+  programme: "Computer Science (Network Technology)",
+  instructor: "Dr. Norizal",
+  year: 2026,
+  tabTitle: "Syamim | GoStep",
+  brand: "Syamim | GoStep",
+  stats: [
+    { value: "5", label: "Labs" },
+    { value: "2", label: "Projects" },
+    { value: "10", label: "App screens" },
+    { value: "4", label: "Tech pillars" }
+  ],
+  journey: ["Lab 1 UI", "Lab 2 State", "Lab 3 Material", "Lab 4 Navigation", "Lab 5 Room", "Project 1", "Project 2"],
+  intro: "I am a Computer Science (Network Technology) student at FTSM, UKM. In Mobile Programming I built GoStep, an Android app that grew from a static layout in Lab 1 into a multi-screen health app that uses a local database, a web API, a motion sensor and cloud data in Project 2. This e-Portfolio collects my labs, projects and reflections.",
+  goals: "Learning goals: build clean and maintainable Android apps with Jetpack Compose, understand state, navigation and data architecture, and use technology that supports healthier communities.",
+  sdg: "SDG 3: Good Health and Well-being",
+  sdgStatement: "SDG 3 matters to me because more than half of Malaysian adults are overweight or obese, and a simple app that makes walking easy to track and more motivating can help build healthier daily habits.",
+
+  labs: [
+    {
+      title: "Lab 1: UI Layout",
+      description: "Recreated the main screen of a popular fitness tracker using only Row, Column, Box, Image and Text, then gave it my own colours, fonts and brand (GoStep).",
+      youtube: "https://youtu.be/YpekdcJDtT4",
+      screenshots: [
+        { src: "images/lab1-1.png", caption: "Dashboard layout" }
+      ],
+      reflection: "I learned that Column stacks items vertically, Row places them side by side, and Box lets elements overlap. The weekly bar chart was the hardest part because I had to combine all three layouts together."
+    },
+    {
+      title: "Lab 2: Interaction & State",
+      description: "Added a TextField and a Button so users can enter their steps, and the whole dashboard updates dynamically using remember and mutableStateOf.",
+      youtube: "https://youtu.be/RRL63F-QnO8",
+      screenshots: [
+        { src: "images/lab2-1.png", caption: "Add steps" }
+      ],
+      reflection: "State was confusing at first, but I understood that changing one value makes Compose redraw everything that reads it. One state value now controls the step number, the progress bar and the chart."
+    },
+    {
+      title: "Lab 3: Material Design",
+      description: "Applied a custom Material 3 theme generated with Material Theme Builder, wrapped content in Cards and added an expandable card animation with animateContentSize.",
+      youtube: "https://youtu.be/bWXj7iG6H8I",
+      screenshots: [
+        { src: "images/lab3-1.png", caption: "Themed UI" },
+        { src: "images/lab3-2.png", caption: "Expanded card" }
+      ],
+      reflection: "Using theme roles instead of hard-coded colours means one change in Color.kt updates the whole app. I also learned that animateContentSize can make a card expand smoothly with a single line of code."
+    },
+    {
+      title: "Lab 4: Navigation & ViewModel",
+      description: "Turned the app into a multi-screen app with Navigation Compose routes, a data class and one ViewModel that shares data between screens.",
+      youtube: "https://youtu.be/CIE_fYRoVlA",
+      screenshots: [
+        { src: "images/lab4-1.png", caption: "Profile screen" },
+        { src: "images/lab4-2.png", caption: "Day details" }
+      ],
+      reflection: "Defining every screen as a route in one place made navigation easy to follow. Rotating the emulator showed me why a ViewModel keeps data that a plain remember loses."
+    },
+    {
+      title: "Lab 5: Room Database",
+      description: "Saved activities, the daily goal and profile data permanently using Room with an Entity, DAO, Database and Repository.",
+      youtube: "https://youtu.be/ZrmyTO2EQOE",
+      screenshots: [
+        { src: "images/lab5-1.png", caption: "Database Inspector" },
+        { src: "images/lab5-2.png", caption: "Activity history" }
+      ],
+      reflection: "Room showed me that a ViewModel alone is not enough, because its data disappears when the app closes. Seeing rows appear in Database Inspector and survive a restart was the most satisfying moment of the labs."
+    }
+  ],
+
+  projects: [
+    {
+      title: "Project 1: GoStep (Navigation + ViewModel)",
+      appName: "GoStep",
+      problem: "More than half of Malaysian adults are overweight or obese, and many people have no simple way to log their activity and see their progress. GoStep lets users set a daily goal, log activities and review their history across seven connected screens.",
+      youtube: "https://youtu.be/SrwmYsqZPU8",
+      github: "https://drive.google.com/drive/folders/1zI1oa2m_a_1b-9RD-404ke6wvjV03eUQ?usp=sharing",
+      repoLabel: "View project folder (Google Drive)",
+      screenshots: [
+        { src: "images/project1-1.png", caption: "Today" },
+        { src: "images/project1-2.png", caption: "History" }
+      ],
+      tech: ["Jetpack Compose", "Navigation Compose", "ViewModel", "StateFlow", "Material 3"],
+      lessons: "I learned to plan the routes before coding and to keep all app data in one ViewModel. Splitting the code into small composables also made the app much easier to change."
+    },
+    {
+      title: "Project 2: GoStep (Room + API + Sensor + Cloud)",
+      appName: "GoStep",
+      problem: "Inactivity raises the risk of diabetes and heart disease, and people lose motivation when they walk alone. GoStep now measures steps with the accelerometer, shows live walking weather from a web API, saves data with Room and shares progress on a Firestore community leaderboard.",
+      youtube: "https://youtu.be/zXv0XalsYkQ",
+      github: "https://drive.google.com/drive/folders/1Abmyashbq8Jn3ymDfyBkWrvK4W0DCQY4?usp=drive_link",
+      repoLabel: "View project folder (Google Drive)",
+      screenshots: [
+        { src: "images/project2-1.png", caption: "Weather (API)" },
+        { src: "images/project2-2.png", caption: "Motion (sensor)" },
+        { src: "images/project2-3.png", caption: "Community (cloud)" }
+      ],
+      tech: ["Room", "Retrofit", "Open-Meteo API", "Accelerometer", "Firebase Firestore"],
+      pillars: [
+        { icon: "\ud83d\udce1", title: "Sensor", text: "Accelerometer step detection" },
+        { icon: "\ud83c\udf26\ufe0f", title: "Web API", text: "Live weather with Retrofit" },
+        { icon: "\ud83d\udcbe", title: "Room", text: "Offline personal data" },
+        { icon: "\u2601\ufe0f", title: "Firestore", text: "Community leaderboard" }
+      ],
+      lessons: "Connecting four technologies taught me that each layer has one job: the sensor produces data, the ViewModel holds state, Room stores it and Firestore shares it. The sensor lifecycle was the trickiest part, because the listener must stop when the app pauses."
+    }
+  ],
+
+  reflection: "In Lab 1 I only knew how to place elements on a screen. Over five labs I learned how state, navigation, themes and databases fit together, and in Project 2 I combined them with a web API, a sensor and the cloud. The biggest challenge was understanding how data flows between the ViewModel, Room and the screens, and I overcame it by testing each step, such as rotating the emulator and restarting the app. Building GoStep for SDG 3 showed me that a small app can encourage healthier habits when the feedback is clear and immediate.",
+
+  skillGroups: [
+    { title: "UI & Design", items: ["Kotlin", "Jetpack Compose", "Material Design 3"] },
+    { title: "App Architecture", items: ["Navigation Compose", "ViewModel", "StateFlow"] },
+    { title: "Data & Cloud", items: ["Room", "Retrofit", "REST APIs", "Firebase Firestore"] },
+    { title: "Hardware & Tools", items: ["Android Sensors", "Git & GitHub"] }
+  ],
+
+  resources: [
+    { label: "Open-Meteo Weather API", url: "https://open-meteo.com" },
+    { label: "Retrofit (Square)", url: "https://square.github.io/retrofit/" },
+    { label: "Room Persistence Library", url: "https://developer.android.com/training/data-storage/room" },
+    { label: "Firebase Cloud Firestore", url: "https://firebase.google.com/docs/firestore" },
+    { label: "Android Sensors Overview", url: "https://developer.android.com/develop/sensors-and-location/sensors/sensors_overview" },
+    { label: "Material Theme Builder", url: "https://m3.material.io/theme-builder" },
+    { label: "Android Basics with Compose (codelabs)", url: "https://developer.android.com/courses/android-basics-compose/course" },
+    { label: "NHMS 2023: over half of Malaysian adults overweight or obese", url: "https://codeblue.galencentre.org/2024/05/nhms-2023-over-half-of-malaysian-adults-overweight-or-obese/" }
+  ],
+
+  repos: [
+    { label: "Project 2: GoStep source code (Google Drive folder)", url: "https://drive.google.com/drive/folders/1Abmyashbq8Jn3ymDfyBkWrvK4W0DCQY4?usp=drive_link" },
+    { label: "Project 1: GoStep source code (Google Drive folder)", url: "https://drive.google.com/drive/folders/1zI1oa2m_a_1b-9RD-404ke6wvjV03eUQ?usp=sharing" }
+  ],
+  labsNote: "Labs 1 to 5 were built step by step in the same GoStep Android Studio project, so their code is included in the project repositories above.",
+
+  aiNote: "I used Claude (Anthropic) to help generate, debug and explain parts of my code, and to help draft this e-Portfolio. I reviewed and tested everything, and I can explain and modify the code myself."
+};
+
+/* ============================ END OF EDIT BLOCK ============================ */
+
+function isPlaceholder(v) { return !v || v.indexOf("YOUR_") !== -1; }
+
+function el(tag, props, children) {
+  const node = document.createElement(tag);
+  Object.entries(props || {}).forEach(([k, v]) => {
+    if (k === "text") node.textContent = v;
+    else if (k === "class") node.className = v;
+    else node.setAttribute(k, v);
+  });
+  (children || []).forEach(c => node.appendChild(c));
+  return node;
+}
+
+function toEmbed(link) {
+  if (!link || link.indexOf("YOUR_") === 0) return null;
+  let id = null;
+  const m = link.match(/(?:youtube\.com\/watch\?(?:.*&)?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{6,})/);
+  if (m) id = m[1];
+  else if (/^[A-Za-z0-9_-]{11}$/.test(link)) id = link;
+  return id ? "https://www.youtube.com/embed/" + id : null;
+}
+
+function videoBlock(link, title) {
+  const src = toEmbed(link);
+  if (!src) return el("div", { class: "video-missing", text: "Video link not added yet." });
+  const wrap = el("div", { class: "video" });
+  wrap.appendChild(el("iframe", {
+    src: src, title: title + " video", loading: "lazy", referrerpolicy: "strict-origin-when-cross-origin",
+    allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture",
+    allowfullscreen: ""
+  }));
+  return wrap;
+}
+
+function openLightbox(src, alt) {
+  const box = document.getElementById("lightbox");
+  const img = document.getElementById("lightbox-img");
+  img.setAttribute("src", src);
+  img.setAttribute("alt", alt);
+  box.classList.add("open");
+}
+
+function shotsBlock(shots, label) {
+  if (!shots || !shots.length) return null;
+  const wrap = el("div", { class: "shots" });
+  shots.forEach(s => {
+    const fig = el("figure");
+    const alt = label + ": " + s.caption;
+    const img = el("img", { src: s.src, alt: alt, loading: "lazy", title: "Click to enlarge" });
+    img.onerror = function () { fig.remove(); if (wrap.children.length === 0) wrap.remove(); };
+    img.addEventListener("click", function () { openLightbox(s.src, alt); });
+    fig.appendChild(img);
+    fig.appendChild(el("figcaption", { text: s.caption }));
+    wrap.appendChild(fig);
+  });
+  return wrap;
+}
+
+function chipList(items) {
+  const ul = el("ul", { class: "chips" });
+  (items || []).forEach(t => ul.appendChild(el("li", { text: t })));
+  return ul;
+}
+
+function render() {
+  const P = PORTFOLIO;
+  const byId = id => document.getElementById(id);
+  document.title = P.tabTitle || (P.name + " | GoStep");
+
+  byId("nav-brand").textContent = P.brand || P.name;
+  byId("hero-name").textContent = P.name;
+  byId("hero-sub").textContent = P.matric + "  |  " + P.programme + "  |  Instructor: " + P.instructor;
+  byId("hero-intro").textContent = P.intro;
+  byId("hero-sdg").textContent = P.sdg;
+  byId("hero-title").textContent = P.title;
+
+  const stats = byId("stats-row");
+  (P.stats || []).forEach(s => {
+    stats.appendChild(el("div", { class: "stat" }, [el("b", { text: s.value }), el("span", { text: s.label })]));
+  });
+
+  const profile = byId("profile-list");
+  [["Name", P.name], ["Matric No.", P.matric], ["Programme", P.programme], ["Instructor", P.instructor], ["Portfolio title", P.title]]
+    .forEach(([k, v]) => { profile.appendChild(el("dt", { text: k })); profile.appendChild(el("dd", { text: v })); });
+  byId("goals").textContent = P.goals;
+  byId("sdg-statement").textContent = P.sdg + ". " + P.sdgStatement;
+
+  const labs = byId("labs-grid");
+  P.labs.forEach((lab, i) => {
+    const body = el("div", { class: "card-body" }, [
+      el("span", { class: "tag", text: "Lab " + (i + 1) }),
+      el("h3", { text: lab.title }),
+      el("p", { class: "muted", text: lab.description })
+    ]);
+    const shots = shotsBlock(lab.screenshots, lab.title);
+    if (shots) body.appendChild(shots);
+    body.appendChild(el("blockquote", { class: "note" }, [el("strong", { text: "Reflection: " }), document.createTextNode(lab.reflection)]));
+    labs.appendChild(el("article", { class: "card reveal" }, [videoBlock(lab.youtube, lab.title), body]));
+  });
+
+  const projects = byId("projects-grid");
+  P.projects.forEach((pr, i) => {
+    const body = el("div", { class: "card-body" }, [
+      el("span", { class: "tag", text: "Project " + (i + 1) }),
+      el("h3", { text: pr.title }),
+      el("p", {}, [el("strong", { text: "App name: " }), document.createTextNode(pr.appName)]),
+      el("p", { class: "muted" }, [el("strong", { text: "Problem: " }), document.createTextNode(pr.problem)])
+    ]);
+    if (pr.pillars && pr.pillars.length) {
+      const grid = el("div", { class: "pillars" });
+      pr.pillars.forEach(p => {
+        grid.appendChild(el("div", { class: "pillar" }, [
+          el("span", { class: "ic", "aria-hidden": "true", text: p.icon }),
+          el("div", {}, [el("b", { text: p.title }), el("span", { text: p.text })])
+        ]));
+      });
+      body.appendChild(grid);
+    }
+    if (pr.tech && pr.tech.length) body.appendChild(chipList(pr.tech));
+    const shots = shotsBlock(pr.screenshots, pr.title);
+    if (shots) body.appendChild(shots);
+    body.appendChild(el("blockquote", { class: "note" }, [el("strong", { text: "Lessons learned: " }), document.createTextNode(pr.lessons)]));
+    if (isPlaceholder(pr.github)) {
+      body.appendChild(el("p", { class: "muted", text: "Repository link will be added soon." }));
+    } else {
+      body.appendChild(el("a", { class: "btn", href: pr.github, target: "_blank", rel: "noopener", text: pr.repoLabel || "View on GitHub" }));
+    }
+    projects.appendChild(el("article", { class: "card featured reveal" }, [videoBlock(pr.youtube, pr.title), body]));
+  });
+
+  byId("reflection-body").textContent = P.reflection;
+  const journey = byId("journey");
+  (P.journey || []).forEach(step => journey.appendChild(el("li", { text: step })));
+
+  const groups = byId("skills-groups");
+  (P.skillGroups || []).forEach(g => {
+    groups.appendChild(el("div", { class: "panel skill-group reveal" }, [el("h3", { text: g.title }), chipList(g.items)]));
+  });
+
+  const fillLinks = (id, list) => {
+    const ul = byId(id);
+    list.forEach(r => {
+      if (isPlaceholder(r.url)) ul.appendChild(el("li", { text: r.label + " (link to be added)" }));
+      else ul.appendChild(el("li", {}, [el("a", { href: r.url, target: "_blank", rel: "noopener", text: r.label })]));
+    });
+  };
+  fillLinks("resources-list", P.resources);
+  fillLinks("repos-list", P.repos);
+  byId("ai-note").textContent = P.aiNote;
+  byId("labs-note").textContent = P.labsNote;
+
+  byId("footer-name").textContent = P.name;
+  byId("footer-line").textContent = P.matric + "  |  " + P.programme + "  |  " + P.year;
+  byId("footer-title").textContent = P.title;
+}
+
+function setupUI() {
+  const root = document.documentElement;
+
+  // ---- light / dark toggle ----
+  const toggle = document.getElementById("theme-toggle");
+  const systemDark = () => window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const current = () => root.dataset.theme || (systemDark() ? "dark" : "light");
+  const paint = () => { toggle.innerHTML = current() === "dark" ? "&#9728;" : "&#9790;"; };
+  try { const saved = localStorage.getItem("gostep-theme"); if (saved) root.dataset.theme = saved; } catch (e) { /* storage blocked */ }
+  paint();
+  toggle.addEventListener("click", function () {
+    const next = current() === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
+    try { localStorage.setItem("gostep-theme", next); } catch (e) { /* storage blocked */ }
+    paint();
+  });
+
+  // ---- scroll progress, active nav link, back-to-top ----
+  const progress = document.getElementById("progress");
+  const toTop = document.getElementById("to-top");
+  const links = Array.prototype.slice.call(document.querySelectorAll("nav a.link"));
+  const targets = links.map(a => document.getElementById(a.getAttribute("href").slice(1)));
+
+  function onScroll() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
+    toTop.classList.toggle("show", window.scrollY > 600);
+    let active = 0;
+    targets.forEach((t, i) => { if (t && t.getBoundingClientRect().top <= 140) active = i; });
+    links.forEach((a, i) => a.classList.toggle("active", i === active));
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  toTop.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+  onScroll();
+
+  // ---- lightbox ----
+  const box = document.getElementById("lightbox");
+  box.addEventListener("click", function () { box.classList.remove("open"); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") box.classList.remove("open"); });
+
+  // ---- reveal on scroll ----
+  const items = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { threshold: 0.12 });
+    items.forEach(function (n) { io.observe(n); });
+  } else {
+    items.forEach(function (n) { n.classList.add("in"); });
+  }
+}
+
+render();
+setupUI();
+</script>
+</body>
+</html>
