@@ -285,8 +285,7 @@
    EDIT ONLY THIS BLOCK.
    - Paste normal YouTube links (watch?v=..., youtu.be/..., or embed/...). They are converted automatically.
    - Put screenshots in an "images" folder in the same repo and list their paths below.
-   - Project 1 and Project 2 link directly to their public GitHub repositories.
-   - Keep the "images/" paths aligned with the images folder in this website repository.
+   - Project 2 currently links to a Google Drive folder. If you also create a GitHub repository, replace those links (github: and repos list).
    ============================================================ */
 const PORTFOLIO = {
   title: "A209930_Syamim_DrNorizal_Project2",
@@ -315,7 +314,7 @@ const PORTFOLIO = {
       description: "Recreated the main screen of a popular fitness tracker using only Row, Column, Box, Image and Text, then gave it my own colours, fonts and brand (GoStep).",
       youtube: "https://youtu.be/YpekdcJDtT4",
       screenshots: [
-        { src: "images/lab1-1.png", caption: "Dashboard layout" }
+        { src: "images/lab1.png", caption: "Dashboard layout" }
       ],
       reflection: "I learned that Column stacks items vertically, Row places them side by side, and Box lets elements overlap. The weekly bar chart was the hardest part because I had to combine all three layouts together."
     },
@@ -333,8 +332,7 @@ const PORTFOLIO = {
       description: "Applied a custom Material 3 theme generated with Material Theme Builder, wrapped content in Cards and added an expandable card animation with animateContentSize.",
       youtube: "https://youtu.be/bWXj7iG6H8I",
       screenshots: [
-        { src: "images/lab3-1.png", caption: "Themed UI" },
-        { src: "images/lab3-2.png", caption: "Expanded card" }
+        { src: "images/lab3.png", caption: "Themed UI" },
       ],
       reflection: "Using theme roles instead of hard-coded colours means one change in Color.kt updates the whole app. I also learned that animateContentSize can make a card expand smoothly with a single line of code."
     },
@@ -353,7 +351,7 @@ const PORTFOLIO = {
       description: "Saved activities, the daily goal and profile data permanently using Room with an Entity, DAO, Database and Repository.",
       youtube: "https://youtu.be/ZrmyTO2EQOE",
       screenshots: [
-        { src: "images/lab5-1.png", caption: "Database Inspector" },
+        { src: "images/lab5.png", caption: "Database Inspector" },
         { src: "images/lab5-2.png", caption: "Activity history" }
       ],
       reflection: "Room showed me that a ViewModel alone is not enough, because its data disappears when the app closes. Seeing rows appear in Database Inspector and survive a restart was the most satisfying moment of the labs."
@@ -366,11 +364,10 @@ const PORTFOLIO = {
       appName: "GoStep",
       problem: "More than half of Malaysian adults are overweight or obese, and many people have no simple way to log their activity and see their progress. GoStep lets users set a daily goal, log activities and review their history across seven connected screens.",
       youtube: "https://youtu.be/SrwmYsqZPU8",
-      github: "https://github.com/ahmdsyamim/A209930_Syamim_DrNorizal_Project1",
-      repoLabel: "View Project 1 on GitHub",
+      github: "https://drive.google.com/drive/folders/1zI1oa2m_a_1b-9RD-404ke6wvjV03eUQ?usp=sharing",
+      repoLabel: "View project folder (Google Drive)",
       screenshots: [
-        { src: "images/project1-1.png", caption: "Today" },
-        { src: "images/project1-2.png", caption: "History" }
+        { src: "images/project1.png", caption: "Today" },
       ],
       tech: ["Jetpack Compose", "Navigation Compose", "ViewModel", "StateFlow", "Material 3"],
       lessons: "I learned to plan the routes before coding and to keep all app data in one ViewModel. Splitting the code into small composables also made the app much easier to change."
@@ -380,8 +377,8 @@ const PORTFOLIO = {
       appName: "GoStep",
       problem: "Inactivity raises the risk of diabetes and heart disease, and people lose motivation when they walk alone. GoStep now measures steps with the accelerometer, shows live walking weather from a web API, saves data with Room and shares progress on a Firestore community leaderboard.",
       youtube: "https://youtu.be/zXv0XalsYkQ",
-      github: "https://github.com/ahmdsyamim/A209930_Syamim_DrNorizal_Project2",
-      repoLabel: "View Project 2 on GitHub",
+      github: "https://drive.google.com/drive/folders/1Abmyashbq8Jn3ymDfyBkWrvK4W0DCQY4?usp=drive_link",
+      repoLabel: "View project folder (Google Drive)",
       screenshots: [
         { src: "images/project2-1.png", caption: "Weather (API)" },
         { src: "images/project2-2.png", caption: "Motion (sensor)" },
@@ -398,7 +395,7 @@ const PORTFOLIO = {
     }
   ],
 
-  reflection: "At the beginning of this course, I only knew how to arrange basic elements on an Android screen. One early challenge was creating the weekly progress chart in Lab 1 because I had to combine Row, Column and Box correctly. I solved this by building the layout in smaller parts and checking the alignment of each element. In Lab 2, I initially found Compose state confusing, but experimenting with remember and mutableStateOf helped me understand how the interface updates when a value changes. In Lab 4, testing the app after rotating the emulator showed me why screen data should be managed by a ViewModel instead of relying only on remember. In Lab 5, I learned to use Room because data stored only in memory disappeared after closing the app; I checked that saved records remained after restarting it. Project 2 brought new challenges involving the weather API, accelerometer and Firestore. I learned that the sensor listener must be managed with the app lifecycle, while loading and error states are important when retrieving API data. Overall, I improved my debugging, testing and problem-solving skills, and learned how different components work together to support SDG 3.",
+  reflection: "In Lab 1 I only knew how to place elements on a screen. Over five labs I learned how state, navigation, themes and databases fit together, and in Project 2 I combined them with a web API, a sensor and the cloud. The biggest challenge was understanding how data flows between the ViewModel, Room and the screens, and I overcame it by testing each step, such as rotating the emulator and restarting the app. Building GoStep for SDG 3 showed me that a small app can encourage healthier habits when the feedback is clear and immediate.",
 
   skillGroups: [
     { title: "UI & Design", items: ["Kotlin", "Jetpack Compose", "Material Design 3"] },
@@ -419,8 +416,8 @@ const PORTFOLIO = {
   ],
 
   repos: [
-    { label: "Project 1: GoStep source code (GitHub)", url: "https://github.com/ahmdsyamim/A209930_Syamim_DrNorizal_Project1" },
-    { label: "Project 2: GoStep source code (GitHub)", url: "https://github.com/ahmdsyamim/A209930_Syamim_DrNorizal_Project2" }
+    { label: "Project 2: GoStep source code (Google Drive folder)", url: "https://drive.google.com/drive/folders/1Abmyashbq8Jn3ymDfyBkWrvK4W0DCQY4?usp=drive_link" },
+    { label: "Project 1: GoStep source code (Google Drive folder)", url: "https://drive.google.com/drive/folders/1zI1oa2m_a_1b-9RD-404ke6wvjV03eUQ?usp=sharing" }
   ],
   labsNote: "Labs 1 to 5 were built step by step in the same GoStep Android Studio project, so their code is included in the project repositories above.",
 
